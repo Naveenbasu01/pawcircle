@@ -1,0 +1,39 @@
+<div class="intro">
+  <app-amoeba-load
+    [btnPosition]="rsvpPosition"
+    [currentType]="currentType"
+  ></app-amoeba-load>
+
+  <div class="float-nav">
+    <p>scroll</p>
+    <a class="all-post">View All</a>
+
+    <div class="counter-wrapper">
+      <div class="counter">
+        <span id="prev-count"></span>
+        <span id="current-count">1</span>
+      </div>
+      <p>/ 4</p>
+    </div>
+  </div>
+
+  <div class="inside-content">
+    <div class="venue-content" (click)="openRsvp($event)">
+      <a class="venue-link"></a>
+    </div>
+    @for(section of sectionsArray ; track $index){
+    <section [class]="section">
+      <div class="outer">
+        <div class="inner">
+          <div [ngClass]="$index === 0 ? 'bg one' : 'bg'"></div>
+        </div>
+      </div>
+      <div class="like-share">
+        <a class="like" [innerHTML]="heartIcon"></a>
+        <a class="share" [innerHTML]="shareIcon"></a>
+      </div>
+    </section>
+    }
+  </div>
+  <a class="close-amoeba" (click)="openRsvp($event)">X</a>
+</div>

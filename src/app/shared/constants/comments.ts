@@ -1,0 +1,491 @@
+export const topComments = {
+  activity: [
+    {
+      questionId: 'activity-1',
+      author: 'hema',
+      authorId: 1,
+      question: 'How can I tell if my pup is feeling lonely when I’m away?',
+      answer: [
+        {
+          questionId: 'activity-1',
+          question: 'How can I tell if my pup is feeling lonely when I’m away?',
+          author: 'sita',
+          authorId: 2,
+          text: 'Signs include whining, destructive chewing, pacing, or being overly clingy when you return.',
+        },
+        {
+          questionId: 'activity-1',
+          question: 'How can I tell if my pup is feeling lonely when I’m away?',
+          author: 'raj',
+          authorId: 3,
+          text: 'Leaving a toy with your scent or background music can ease their loneliness.',
+        },
+      ],
+    },
+    {
+      questionId: 'activity-2',
+      author: 'arun',
+      authorId: 4,
+      question: 'My dog sleeps a lot when I’m not around. Is that loneliness?',
+      answer: [
+        {
+          questionId: 'activity-2',
+          question:
+            'My dog sleeps a lot when I’m not around. Is that loneliness?',
+          author: 'meera',
+          authorId: 5,
+          text: 'Not always—dogs do nap a lot.',
+        },
+        {
+          questionId: 'activity-2',
+          question:
+            'My dog sleeps a lot when I’m not around. Is that loneliness?',
+          author: 'karthik',
+          authorId: 6,
+          text: 'But if the sleep is paired with less play, less appetite, or sad body language, it could be boredom or loneliness.',
+        },
+      ],
+    },
+    {
+      questionId: 'activity-3',
+      author: 'mahi',
+      authorId: 7,
+      question: 'Can dogs get depressed if they’re left alone too long?',
+      answer: [
+        {
+          questionId: 'activity-3',
+          question: 'Can dogs get depressed if they’re left alone too long?',
+          author: 'priya',
+          authorId: 8,
+          text: 'Yes, pups can show depression-like symptoms such as loss of interest in toys, eating less, or hiding.',
+        },
+        {
+          questionId: 'activity-3',
+          question: 'Can dogs get depressed if they’re left alone too long?',
+          author: 'vikram',
+          authorId: 9,
+          text: 'Regular playtime and short training sessions can boost their mood.',
+        },
+      ],
+    },
+    {
+      questionId: 'activity-4',
+      author: 'bhuvi',
+      authorId: 10,
+      question: 'What’s a quick way to cheer up a lonely pup?',
+      answer: [
+        {
+          questionId: 'activity-4',
+          question: 'What’s a quick way to cheer up a lonely pup?',
+          author: 'anita',
+          authorId: 11,
+          text: 'Short games like tug-of-war, hide-and-seek with treats, or a walk outside often lift their spirits quickly.',
+        },
+      ],
+    },
+    {
+      questionId: 'activity-5',
+      author: 'user123',
+      authorId: 12,
+      question: 'Do dogs actually miss us when we’re gone?',
+      answer: [
+        {
+          questionId: 'activity-5',
+          question: 'Do dogs actually miss us when we’re gone?',
+          author: 'deepa',
+          authorId: 13,
+          text: 'Absolutely! They’re pack animals, so they form strong bonds.',
+        },
+        {
+          questionId: 'activity-5',
+          question: 'Do dogs actually miss us when we’re gone?',
+          author: 'naveen',
+          authorId: 14,
+          text: 'Leaving them with puzzle feeders or chew toys helps keep them occupied.',
+        },
+      ],
+    },
+    {
+      questionId: 'activity-6',
+      author: 'dogLover',
+      authorId: 15,
+      question: 'My pup barks a lot when I leave home. Is that loneliness?',
+      answer: [
+        {
+          questionId: 'activity-6',
+          question: 'My pup barks a lot when I leave home. Is that loneliness?',
+          author: 'aravind',
+          authorId: 16,
+          text: 'Most likely yes—it’s called separation anxiety.',
+        },
+        {
+          questionId: 'activity-6',
+          question: 'My pup barks a lot when I leave home. Is that loneliness?',
+          author: 'latha',
+          authorId: 17,
+          text: 'Start by leaving for short intervals and rewarding calm behavior when you return.',
+        },
+      ],
+    },
+    {
+      questionId: 'activity-7',
+      author: 'arav',
+      authorId: 18,
+      question: 'Can another pet help with my dog’s loneliness?',
+      answer: [
+        {
+          questionId: 'activity-7',
+          question: 'Can another pet help with my dog’s loneliness?',
+          author: 'swathi',
+          authorId: 19,
+          text: 'Sometimes! A second pup or even a cat can be great company.',
+        },
+        {
+          questionId: 'activity-7',
+          question: 'Can another pet help with my dog’s loneliness?',
+          author: 'vishal',
+          authorId: 20,
+          text: 'But it depends on your dog’s personality. Introductions should be slow and supervised.',
+        },
+      ],
+    },
+  ],
+
+  food: [
+    {
+      questionId: 'food-1',
+      author: 'sanjay',
+      authorId: 21,
+      question: 'Raw food vs. kibble – what do you feed your pet?',
+      answer: [
+        {
+          questionId: 'food-1',
+          question: 'Raw food vs. kibble – what do you feed your pet?',
+          author: 'leena',
+          authorId: 22,
+          text: 'I prefer kibble because it’s convenient, balanced, and easier to store.',
+        },
+        {
+          questionId: 'food-1',
+          question: 'Raw food vs. kibble – what do you feed your pet?',
+          author: 'rahul',
+          authorId: 23,
+          text: 'Raw food feels more natural to me. My dog’s coat improved after switching.',
+        },
+      ],
+    },
+    {
+      questionId: 'food-2',
+      author: 'kavya',
+      authorId: 24,
+      question: 'Is raw feeding really healthier than kibble?',
+      answer: [
+        {
+          questionId: 'food-2',
+          question: 'Is raw feeding really healthier than kibble?',
+          author: 'manoj',
+          authorId: 25,
+          text: 'Raw diets can be nutrient-rich, but they require careful planning to avoid deficiencies.',
+        },
+        {
+          questionId: 'food-2',
+          question: 'Is raw feeding really healthier than kibble?',
+          author: 'pooja',
+          authorId: 26,
+          text: 'High-quality kibble is safer in my opinion—less risk of bacteria and easier to measure portions.',
+        },
+      ],
+    },
+    {
+      questionId: 'food-3',
+      author: 'rohit',
+      authorId: 27,
+      question: 'Does kibble affect dental health compared to raw bones?',
+      answer: [
+        {
+          questionId: 'food-3',
+          question: 'Does kibble affect dental health compared to raw bones?',
+          author: 'megha',
+          authorId: 28,
+          text: 'Raw bones do help clean teeth, but they can also cause fractures if not chosen carefully.',
+        },
+        {
+          questionId: 'food-3',
+          question: 'Does kibble affect dental health compared to raw bones?',
+          author: 'suresh',
+          authorId: 29,
+          text: 'Some kibbles are designed for dental care, but regular brushing is the real key.',
+        },
+      ],
+    },
+    {
+      questionId: 'food-4',
+      author: 'anjali',
+      authorId: 30,
+      question: 'Is raw food too expensive compared to kibble?',
+      answer: [
+        {
+          questionId: 'food-4',
+          question: 'Is raw food too expensive compared to kibble?',
+          author: 'vimal',
+          authorId: 31,
+          text: 'Yes, raw feeding can be more costly, especially if using high-quality meats.',
+        },
+        {
+          questionId: 'food-4',
+          question: 'Is raw food too expensive compared to kibble?',
+          author: 'rekha',
+          authorId: 32,
+          text: 'Kibble is budget-friendly and still provides complete nutrition if you pick the right brand.',
+        },
+      ],
+    },
+    {
+      questionId: 'food-5',
+      author: 'vivek',
+      authorId: 33,
+      question: 'Can I mix raw food and kibble for my pet?',
+      answer: [
+        {
+          questionId: 'food-5',
+          question: 'Can I mix raw food and kibble for my pet?',
+          author: 'sarika',
+          authorId: 34,
+          text: 'Some vets advise against mixing, as raw and kibble digest at different rates.',
+        },
+        {
+          questionId: 'food-5',
+          question: 'Can I mix raw food and kibble for my pet?',
+          author: 'arjun',
+          authorId: 35,
+          text: 'I mix both but in separate meals—kibble in the morning and raw in the evening. Works well for my pup.',
+        },
+      ],
+    },
+  ],
+
+  bath: [
+    {
+      questionId: 'bath-1',
+      author: 'anita',
+      authorId: 36,
+      question: 'How often should I bathe my dog or cat?',
+      answer: [
+        {
+          questionId: 'bath-1',
+          question: 'How often should I bathe my dog or cat?',
+          author: 'ravi',
+          authorId: 37,
+          text: 'Most dogs only need a bath once a month unless they get dirty often.',
+        },
+        {
+          questionId: 'bath-1',
+          question: 'How often should I bathe my dog or cat?',
+          author: 'leela',
+          authorId: 38,
+          text: 'Cats usually groom themselves, so bathing once every few months is enough.',
+        },
+      ],
+    },
+    {
+      questionId: 'bath-2',
+      author: 'sanjay',
+      authorId: 39,
+      question: 'Can frequent baths harm my pet’s skin?',
+      answer: [
+        {
+          questionId: 'bath-2',
+          question: 'Can frequent baths harm my pet’s skin?',
+          author: 'meera',
+          authorId: 40,
+          text: 'Yes, too many baths strip natural oils and cause dryness.',
+        },
+        {
+          questionId: 'bath-2',
+          question: 'Can frequent baths harm my pet’s skin?',
+          author: 'karthik',
+          authorId: 41,
+          text: 'Use pet-friendly shampoos and limit baths to when necessary.',
+        },
+      ],
+    },
+    {
+      questionId: 'bath-3',
+      author: 'megha',
+      authorId: 42,
+      question: 'What’s the best shampoo for sensitive skin?',
+      answer: [
+        {
+          questionId: 'bath-3',
+          question: 'What’s the best shampoo for sensitive skin?',
+          author: 'swathi',
+          authorId: 43,
+          text: 'Hypoallergenic shampoos with oatmeal or aloe vera are best.',
+        },
+        {
+          questionId: 'bath-3',
+          question: 'What’s the best shampoo for sensitive skin?',
+          author: 'vijay',
+          authorId: 44,
+          text: 'Avoid human shampoos—they can irritate a pet’s skin.',
+        },
+      ],
+    },
+    {
+      questionId: 'bath-4',
+      author: 'rohan',
+      authorId: 45,
+      question: 'Any tips for making bath time easier?',
+      answer: [
+        {
+          questionId: 'bath-4',
+          question: 'Any tips for making bath time easier?',
+          author: 'kavya',
+          authorId: 46,
+          text: 'Use a non-slip mat and lukewarm water to keep your pet calm.',
+        },
+        {
+          questionId: 'bath-4',
+          question: 'Any tips for making bath time easier?',
+          author: 'manoj',
+          authorId: 47,
+          text: 'Have treats handy and praise them after each step.',
+        },
+      ],
+    },
+    {
+      questionId: 'bath-5',
+      author: 'bhuvi',
+      authorId: 48,
+      question: 'Should I dry my pet with a hairdryer?',
+      answer: [
+        {
+          questionId: 'bath-5',
+          question: 'Should I dry my pet with a hairdryer?',
+          author: 'priya',
+          authorId: 49,
+          text: 'You can, but keep it on a cool or low setting and hold it far away.',
+        },
+        {
+          questionId: 'bath-5',
+          question: 'Should I dry my pet with a hairdryer?',
+          author: 'vikram',
+          authorId: 50,
+          text: 'For small pets, towel drying is often safer and less stressful.',
+        },
+      ],
+    },
+  ],
+
+  groom: [
+    {
+      questionId: 'groom-1',
+      author: 'kiran',
+      authorId: 51,
+      question: 'Any hacks for best grooming?',
+      answer: [
+        {
+          questionId: 'groom-1',
+          question: 'Any hacks for best grooming?',
+          author: 'rahul',
+          authorId: 52,
+          text: 'Brush your pet regularly—daily for long-haired breeds, weekly for short-haired ones.',
+        },
+        {
+          questionId: 'groom-1',
+          question: 'Any hacks for best grooming?',
+          author: 'pallavi',
+          authorId: 53,
+          text: 'Keep grooming sessions short and reward them with treats to build positive habits.',
+        },
+        {
+          questionId: 'groom-1',
+          question: 'Any hacks for best grooming?',
+          author: 'vijay',
+          authorId: 54,
+          text: 'Trim nails gradually instead of all at once if your pet is anxious.',
+        },
+        {
+          questionId: 'groom-1',
+          question: 'Any hacks for best grooming?',
+          author: 'meena',
+          authorId: 55,
+          text: 'Wipe paws with a damp cloth after walks to reduce dirt and allergens.',
+        },
+        {
+          questionId: 'groom-1',
+          question: 'Any hacks for best grooming?',
+          author: 'suresh',
+          authorId: 56,
+          text: 'Use pet-safe wipes or a detangling spray to prevent mats and keep fur shiny.',
+        },
+      ],
+    },
+    {
+      questionId: 'groom-2',
+      author: 'sanjay',
+      authorId: 57,
+      question: 'What’s the best way to handle shedding season?',
+      answer: [
+        {
+          questionId: 'groom-2',
+          question: 'What’s the best way to handle shedding season?',
+          author: 'deepa',
+          authorId: 58,
+          text: 'Daily brushing with a de-shedding tool really helps manage loose fur.',
+        },
+        {
+          questionId: 'groom-2',
+          question: 'What’s the best way to handle shedding season?',
+          author: 'akash',
+          authorId: 59,
+          text: 'Vacuuming furniture often keeps hair from piling up indoors.',
+        },
+      ],
+    },
+    {
+      questionId: 'groom-3',
+      author: 'megha',
+      authorId: 60,
+      question: 'How can I keep my pet calm during grooming?',
+      answer: [
+        {
+          questionId: 'groom-3',
+          question: 'How can I keep my pet calm during grooming?',
+          author: 'neeraj',
+          authorId: 61,
+          text: 'Play soothing music and groom in short sessions to avoid stress.',
+        },
+        {
+          questionId: 'groom-3',
+          question: 'How can I keep my pet calm during grooming?',
+          author: 'swathi',
+          authorId: 62,
+          text: 'Start grooming when they’re tired after a walk, so they sit still.',
+        },
+      ],
+    },
+    {
+      questionId: 'groom-4',
+      author: 'rohan',
+      authorId: 63,
+      question: 'Do I need to clean my pet’s ears regularly?',
+      answer: [
+        {
+          questionId: 'groom-4',
+          question: 'Do I need to clean my pet’s ears regularly?',
+          author: 'kavya',
+          authorId: 64,
+          text: 'Yes—check weekly and clean gently with pet-safe ear wipes.',
+        },
+        {
+          questionId: 'groom-4',
+          question: 'Do I need to clean my pet’s ears regularly?',
+          author: 'manoj',
+          authorId: 65,
+          text: 'Avoid using cotton swabs inside the ear canal, stick to the outer ear.',
+        },
+      ],
+    },
+  ],
+};

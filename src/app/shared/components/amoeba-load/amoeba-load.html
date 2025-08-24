@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="circle-loader"></div>
+  <div class="form-wrapper">
+    <span class="input-action">
+      <input type="text" />
+      <button>submit</button></span
+    >
+    <div class="g-form">
+      <div class="content">
+        <ul>
+          @for(comment of constantComments ; track $index) {
+          <li>
+            <div class="input-box">
+              <div class="author">
+                @{{ comment.author | titlecase }}<a class="reply-link">reply</a>
+              </div>
+              <div class="top-comment">{{ comment.question | titlecase }}</div>
+              <div class="comment-box">
+                <div class="reply">
+                  @for(reply of comment.answer ; track $index){
+                  <div class="reply-content">
+                    <p>{{ reply.text }}</p>
+                    <div class="author a-reply">
+                      @{{ reply.author }} <a class="reply-link">reply</a>
+                    </div>
+                  </div>
+
+                  }
+                </div>
+              </div>
+            </div>
+          </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

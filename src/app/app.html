@@ -1,0 +1,19 @@
+@if(this.deviceCheck.deviceIdentifier() !== 'small'){
+<div id="jelly-cursor" appJellyCursor></div>
+}
+
+<app-transition-loader></app-transition-loader>
+
+<div class="header">
+  <p></p>
+  <a (click)="openMenu($event)" class="menu-btn">
+    <p class="link">Gallery</p>
+    <div class="hamburger">
+      <div id="clickWrapper">
+        <div class="menu"></div>
+      </div>
+    </div>
+  </a>
+</div>
+
+<router-outlet></router-outlet>
