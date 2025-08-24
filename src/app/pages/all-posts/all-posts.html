@@ -1,0 +1,99 @@
+<section class="all-posts">
+  <app-amoeba-load
+    [btnPosition]="rsvpPosition"
+    [currentId]="currentType"
+  ></app-amoeba-load>
+
+  <a class="home-nav" href="javascript:void(0)" (click)="navigateToHome()"
+    >home</a
+  >
+  <div class="post-input">
+    <div class="post-author">
+      <div class="profile" [innerHTML]="profileIcon"></div>
+      @Zoodle
+    </div>
+    <input
+      type="text"
+      placeholder="Share Something ..."
+      class="post-txt"
+      [(ngModel)]="inputValue"
+    />
+
+    <div class="post-action">
+      @if(isEdit){
+      <a class="cancel-edit" (click)="resetAll()">
+        cancel
+        <a class="cancel" [innerHTML]="cancelIcon"></a>
+      </a>
+      } @if(previewUrl){
+      <div class="preview" (click)="removeImg()">
+        <p>image</p>
+        <a class="cancel" [innerHTML]="cancelIcon"></a>
+      </div>
+
+      }
+      <div class="image-select">
+        <a href="javascript:void(0)" [innerHTML]="imageIcon"> </a>
+      </div>
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+        class="image-choose"
+      />
+      <div class="post-send" (click)="submitPost()">
+        <a href="javascript:void(0)" [innerHTML]="sendIcon"></a>
+      </div>
+    </div>
+  </div>
+  <!-- @if(previewUrl){
+  <img [src]="previewUrl" alt="preview" class="preview" />
+  } -->
+  <div class="post-wrapper">
+    @if(allPost.length){@for (post of allPost; track $index) {
+    <div class="post-card">
+      <div class="author">
+        <div class="profile" [innerHTML]="profileIcon"></div>
+        @{{ post.author | titlecase }}
+      </div>
+      <div class="title">
+        {{ post.post | titlecase }}
+      </div>
+      <div
+        class="img"
+        [ngStyle]="{ 'background-image': 'url(' + post.image + ')' }"
+      ></div>
+
+      <div class="actions">
+        <div class="set-1">
+          @if(post.authorId === 66){
+          <div
+            class="edit"
+            [innerHTML]="editIcon"
+            (click)="editPost(post)"
+          ></div>
+          <div
+            class="delete"
+            [innerHTML]="deleteIcon"
+            (click)="deletePost(post.postId)"
+          ></div>
+          }
+        </div>
+
+        <div class="set-2">
+          <div class="like" [innerHTML]="heartIcon"></div>
+          <div
+            class="comment"
+            [innerHTML]="commentIcon"
+            (click)="openRsvp($event, post.postId)"
+          ></div>
+          <div class="share" [innerHTML]="shareIcon"></div>
+        </div>
+      </div>
+    </div>
+    } }
+  </div>
+</section>
+<a class="close-amoeba" href="javascript:void(0)" (click)="openRsvp($event)"
+  >X</a
+>

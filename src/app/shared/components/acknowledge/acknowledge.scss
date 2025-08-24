@@ -1,0 +1,13 @@
+.container {
+  padding: 20px;
+  h6{
+    color: black !important;
+    text-transform: none !important;
+    margin-bottom: 30px;
+  }
+  .action{
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+}

@@ -2,6 +2,10 @@
 <div id="jelly-cursor" appJellyCursor></div>
 }
 
+<div class="loader-section" [class.activeLoader]="isLoading()">
+  <app-def-loader></app-def-loader>
+</div>
+
 <app-transition-loader></app-transition-loader>
 
 <div class="header">

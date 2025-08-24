@@ -6,6 +6,7 @@ import { Transition } from '../../shared/services/transition';
 import { AmoebaLoad } from '../../shared/components/amoeba-load/amoeba-load';
 import { IconService } from '../../shared/services/icon.service';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -18,6 +19,7 @@ export default class Home {
   private transitionSt = inject(Transition);
   private currentIndex = -1;
   private animating = false;
+  private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
   private sections!: NodeListOf<HTMLElement>;
   private images!: NodeListOf<HTMLElement>;
@@ -29,22 +31,27 @@ export default class Home {
     {
       type: '',
       venue: '',
+      author: '',
     },
     {
-      type: 'activity',
+      type: 'p-1',
       venue: 'Is your pup feeling lonely or low?',
+      author: 'Naveen',
     },
     {
-      type: 'food',
+      type: 'p-2',
       venue: 'Raw food vs. kibble – what do you feed your pet?',
+      author: 'Sanjay',
     },
     {
-      type: 'bath',
+      type: 'p-3',
       venue: 'How often should I bathe my dog or cat?',
+      author: 'Anita',
     },
     {
-      type: 'groom',
+      type: 'p-4',
       venue: 'Any hacks for best grooming ?',
+      author: 'Kiran',
     },
   ];
 
@@ -69,10 +76,29 @@ export default class Home {
 
   heartIcon = this.icons.heart();
   shareIcon = this.icons.share();
+  profileIcon = this.icons.profile();
 
   ngAfterViewInit(): void {
     gsap.registerPlugin(Observer);
     this.scrollObserver();
+  }
+
+  openMenu(event: any) {
+    if (!this.transitionSt.transitionState()) {
+      this.transitionSt.start();
+    } else {
+      this.transitionSt.stop();
+    }
+  }
+
+  routeToAll() {
+    this.transitionSt.start();
+    setTimeout(() => {
+      this.transitionSt.stop();
+      this.observer?.disable();
+
+      this.router.navigate(['all-post']);
+    }, 1500);
   }
 
   scrollObserver() {
@@ -207,73 +233,9 @@ export default class Home {
     );
   }
 
-  changeText(direction: number) {
-    const currentDt = document.getElementById('current-date');
-    const prevDt = document.getElementById('prev-date');
-    const currentDy = document.getElementById('current-day');
-    const prevDy = document.getElementById('prev-day');
-
-    gsap.set(prevDt, { y: 0, opacity: 1 });
-    gsap.set(prevDy, { y: 0, opacity: 1 });
-
-    gsap.set(currentDt, {
-      y: direction === 1 ? 50 : -50,
-      opacity: 0,
-    });
-
-    gsap.set(currentDy, {
-      y: direction === 1 ? -50 : 50,
-      opacity: 0,
-    });
-
-    const tl = gsap.timeline();
-
-    tl.to(
-      prevDt,
-      {
-        y: direction === 1 ? -50 : 50,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power2.out',
-      },
-      0
-    );
-
-    tl.to(
-      prevDy,
-      {
-        y: direction === 1 ? 50 : -50,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power2.out',
-      },
-      0
-    );
-
-    tl.to(
-      currentDt,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.75,
-        ease: 'power2.out',
-      },
-      '-=0.5'
-    );
-
-    tl.to(
-      currentDy,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.75,
-        ease: 'power2.out',
-      },
-      '-=0.5'
-    );
-  }
-
   locationTxt(direction: any) {
+    const names = document.querySelectorAll<HTMLElement>('.name');
+
     const venue = document.querySelector('.venue-link') as HTMLElement;
 
     if (venue) {
@@ -282,12 +244,22 @@ export default class Home {
       this.currentType = this.venueDetails[this.current].type;
       //  'venue :\u00A0' +
     }
+    if (names) {
+      names.forEach((el) => {
+        el.textContent = this.venueDetails[this.current].author;
+      });
+    }
 
     let split = SplitText.create('.venue-link', { type: 'lines' });
     const type = direction == 1 ? '10px' : '-20px';
 
     const tl = gsap.timeline();
-
+    tl.fromTo(
+      names,
+      { y: 50, autoAlpha: 0 }, // start position
+      { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power2.out', stagger: 0.05 }, // animate each .name with a delay
+      0.3
+    );
     tl.from(split.lines, {
       duration: 0.5,
       y: type,

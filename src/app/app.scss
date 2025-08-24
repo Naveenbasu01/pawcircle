@@ -177,3 +177,19 @@
 
 
 
+  .loader-section{
+    position: fixed;
+   left: 50%;
+   top: 50%;
+   transform: translate(-50% ,-50%);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease-in-out;
+    background: rgba(black, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  }
+  .activeLoader{
+    opacity: 1;
+    z-index: 10;
+    }

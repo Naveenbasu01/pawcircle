@@ -2,8 +2,13 @@
   <div class="circle-loader"></div>
   <div class="form-wrapper">
     <span class="input-action">
-      <input type="text" />
-      <button>submit</button></span
+      @if(inputAuthor){<label (click)="deselectReply()"
+        >@{{ inputAuthor }} <a>X</a></label
+      >} <input type="text" [(ngModel)]="inputValue" />
+      @if(isEdit){
+      <a class="cancel" [innerHTML]="cancelIcon" (click)="resetAll()"></a>
+      }
+      <button (click)="submitComment()">submit</button></span
     >
     <div class="g-form">
       <div class="content">
@@ -12,22 +17,92 @@
           <li>
             <div class="input-box">
               <div class="author">
-                @{{ comment.author | titlecase }}<a class="reply-link">reply</a>
+                <span>
+                  @{{ comment.author | titlecase
+                  }}<a
+                    class="reply-link"
+                    (click)="
+                      selectReply(comment.author, 'reply', comment.commentId)
+                    "
+                    >reply</a
+                  >
+                </span>
+                @if(comment.authorId == ourAuthorId){
+                <span style="display: flex">
+                  <a
+                    (click)="
+                      editInput(
+                        comment.comment,
+                        comment.type,
+                        comment.commentId
+                      )
+                    "
+                  >
+                    <div class="edit" [innerHTML]="editIcon"></div
+                  ></a>
+                  <a (click)="openPopup(comment.type, comment.commentId)">
+                    <div class="delete" [innerHTML]="deleteIcon"></div>
+                  </a>
+                </span>
+                }
               </div>
-              <div class="top-comment">{{ comment.question | titlecase }}</div>
+              <div class="top-comment">{{ comment.comment | titlecase }}</div>
+              @if(comment.reply.length){
               <div class="comment-box">
                 <div class="reply">
-                  @for(reply of comment.answer ; track $index){
+                  @for(reply of comment.reply ; track $index){
                   <div class="reply-content">
                     <p>{{ reply.text }}</p>
                     <div class="author a-reply">
-                      @{{ reply.author }} <a class="reply-link">reply</a>
+                      @{{ reply.author }}
+                      <a
+                        class="reply-link"
+                        (click)="
+                          selectReply(reply.author, 'reply', comment.commentId)
+                        "
+                        >reply</a
+                      >
+                      @if(reply.authorId == ourAuthorId){<a
+                        (click)="
+                          editInput(
+                            reply.text,
+                            reply.type,
+                            comment.commentId,
+                            reply.replyId
+                          )
+                        "
+                      >
+                        <div class="edit" [innerHTML]="editIcon"></div
+                      ></a>
+                      <a
+                        (click)="
+                          openPopup(
+                            reply.type,
+                            comment.commentId,
+                            reply.replyId
+                          )
+                        "
+                      >
+                        <div class="delete" [innerHTML]="deleteIcon"></div> </a
+                      >}
                     </div>
                   </div>
 
                   }
                 </div>
               </div>
+              }@else{
+              <div class="comment-box">
+                <div class="reply">
+                  <div class="reply-content" style="text-align: center">
+                    <p>-- no avail reply --</p>
+                    <div class="author a-reply">
+                      <a class="reply-link"></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              }
             </div>
           </li>
           }

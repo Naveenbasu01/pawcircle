@@ -19,4 +19,18 @@ export class Transition {
   stopAmoeba() {
     this.amoebaState.set(false);
   }
+
+  readonly loading = signal(false);
+  startDef() {
+    this.loading.set(true);
+  }
+  stopDef() {
+    this.loading.set(false);
+  }
+  startDefLoader() {
+    this.startDef();
+    setTimeout(() => {
+      this.stopDef();
+    }, 500);
+  }
 }

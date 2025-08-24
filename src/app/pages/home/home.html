@@ -1,12 +1,14 @@
 <div class="intro">
   <app-amoeba-load
     [btnPosition]="rsvpPosition"
-    [currentType]="currentType"
+    [currentId]="currentType"
   ></app-amoeba-load>
 
   <div class="float-nav">
     <p>scroll</p>
-    <a class="all-post">View All</a>
+    <a class="all-post" (click)="routeToAll()" href="javascript:void(0)"
+      >View All</a
+    >
 
     <div class="counter-wrapper">
       <div class="counter">
@@ -19,9 +21,18 @@
 
   <div class="inside-content">
     <div class="venue-content" (click)="openRsvp($event)">
-      <a class="venue-link"></a>
+      <a class="venue-link" href="javascript:void(0)"></a>
+    </div>
+    <div class="author">
+      <div class="name"></div>
+      <div class="name"></div>
+      <div class="name"></div>
+      <div class="name"></div>
+      <div class="name"></div>
+      <div class="name"></div>
     </div>
     @for(section of sectionsArray ; track $index){
+
     <section [class]="section">
       <div class="outer">
         <div class="inner">
@@ -29,11 +40,13 @@
         </div>
       </div>
       <div class="like-share">
-        <a class="like" [innerHTML]="heartIcon"></a>
-        <a class="share" [innerHTML]="shareIcon"></a>
+        <a class="like" [innerHTML]="heartIcon" href="javascript:void(0)"></a>
+        <a class="share" [innerHTML]="shareIcon" href="javascript:void(0)"></a>
       </div>
     </section>
     }
   </div>
-  <a class="close-amoeba" (click)="openRsvp($event)">X</a>
+  <a class="close-amoeba" href="javascript:void(0)" (click)="openRsvp($event)"
+    >X</a
+  >
 </div>

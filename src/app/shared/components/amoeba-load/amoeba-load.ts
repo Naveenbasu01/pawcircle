@@ -1,36 +1,82 @@
 import {
-  AfterViewInit,
+  ChangeDetectorRef,
   Component,
+  inject,
   Input,
   OnChanges,
-  OnInit,
   SimpleChanges,
 } from '@angular/core';
 import { gsap } from 'gsap';
-import * as comment from '../../constants/comments';
 import { CommonModule } from '@angular/common';
-
+import { Store } from '@ngrx/store';
+import { selectPost } from '../../../store/post/post.selector';
+import { FormsModule } from '@angular/forms';
+import {
+  addComment,
+  addReply,
+  deleteComment,
+  deleteReply,
+  updateComment,
+  updateReply,
+} from '../../../store/post/post.actions';
+import { DataSource } from '../../services/data-source';
+import { Acknowledge } from '../acknowledge/acknowledge';
+import { MatDialog } from '@angular/material/dialog';
+import { IconService } from '../../services/icon.service';
+import { Transition } from '../../services/transition';
 @Component({
   selector: 'app-amoeba-load',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './amoeba-load.html',
   styleUrl: './amoeba-load.scss',
 })
 export class AmoebaLoad implements OnChanges {
+  ourAuthorId = 66;
   @Input() btnPosition: any;
-  @Input() currentType!: keyof typeof comment.topComments;
+  @Input() currentId!: string;
+  private cdr = inject(ChangeDetectorRef);
+  private transitionSt = inject(Transition);
+  private store = inject(Store);
+  private dialog = inject(MatDialog);
+  private amoebaTl: gsap.core.Tween | null = null;
+  private dataSource = inject(DataSource);
+  private amoebaOpen = false;
+  private icons = inject(IconService);
+  postById: any;
   constantComments: any[] = [];
+  inputValue!: string;
+  inputAuthor!: string;
+  currentType!: string;
+  commentId!: string;
+  replyId!: string;
+  isEdit!: boolean;
+  editIcon = this.icons.edit();
+  deleteIcon = this.icons.delete();
+  cancelIcon = this.icons.cancel();
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['btnPosition']) {
       if (this.btnPosition) {
-        console.log(this.btnPosition);
         this.amoebaTransition();
         this.initialScroll();
       }
-      if (this.currentType) {
-        this.constantComments = comment.topComments[this.currentType];
+      if (this.currentId) {
+        this.store.select(selectPost(this.currentId)).subscribe((post) => {
+          if (post) {
+            this.postById = post;
+            this.constantComments = post.comments;
+          }
+        });
       }
     }
+  }
+  reFetch() {
+    this.store.select(selectPost(this.currentId)).subscribe((post) => {
+      if (post) {
+        this.postById = post;
+        this.constantComments = post.comments;
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   initialScroll() {
@@ -42,10 +88,125 @@ export class AmoebaLoad implements OnChanges {
     }
   }
 
-  private amoebaTl: gsap.core.Tween | null = null;
-  private amoebaOpen = false;
+  // submit comments
+
+  selectReply(selectedValue: string, type: string, commentId?: string) {
+    this.inputAuthor = selectedValue;
+    this.currentType = type;
+    commentId ? (this.commentId = commentId) : '';
+  }
+
+  deselectReply() {
+    this.inputAuthor = '';
+  }
+
+  submitComment() {
+    if (this.inputValue.length) {
+      this.transitionSt.startDefLoader();
+      if (!this.isEdit) {
+        if (this.currentType === 'reply') {
+          const cmt = this.constantComments.find(
+            (comment) => comment.commentId === this.commentId
+          );
+          const data: any = this.dataSource.constructReply(
+            this.commentId,
+            this.currentType,
+            this.inputValue,
+            cmt,
+            this.currentId
+          );
+          this.store.dispatch(addReply(data));
+          this.inputValue = '';
+          this.inputAuthor = '';
+          this.currentType = '';
+        } else {
+          const data: any = this.dataSource.constructComment(
+            this.currentId,
+            this.inputValue,
+            this.postById
+          );
+          this.store.dispatch(addComment(data));
+          this.inputValue = '';
+        }
+      } else {
+        if (this.currentType == 'reply') {
+          this.store.dispatch(
+            updateReply({
+              postId: this.currentId,
+              commentId: this.commentId,
+              replyId: this.replyId,
+              text: this.inputValue,
+            })
+          );
+        } else {
+          this.store.dispatch(
+            updateComment({
+              postId: this.currentId,
+              commentId: this.commentId,
+              comment: this.inputValue,
+            })
+          );
+        }
+      }
+      this.resetAll();
+    }
+  }
+
+  resetAll() {
+    this.inputValue = '';
+    this.isEdit = false;
+    this.currentType = '';
+    this.inputAuthor = '';
+  }
+
+  // edit - reply
+
+  editInput(value: string, type: string, commentId: string, replyId?: string) {
+    this.inputValue = value;
+    this.currentType = type;
+    this.commentId = commentId;
+    replyId ? (this.replyId = replyId) : '';
+    this.isEdit = true;
+  }
+
+  // open pop-up for delete
+
+  openPopup(type: string, id: string, rId?: string) {
+    const dialog = this.dialog.open(Acknowledge);
+    this.resetAll();
+    dialog.afterClosed().subscribe((result: boolean) => {
+      if (result === true) {
+        if (type === 'comment') {
+          this.transitionSt.startDefLoader();
+          setTimeout(() => {
+            this.store.dispatch(
+              deleteComment({ postId: this.currentId, commentId: id })
+            );
+          }, 100);
+        } else {
+          if (rId) {
+            this.transitionSt.startDefLoader();
+
+            setTimeout(() => {
+              this.store.dispatch(
+                deleteReply({
+                  postId: this.currentId,
+                  commentId: id,
+                  replyId: rId,
+                })
+              );
+            }, 100);
+          }
+        }
+        this.reFetch();
+      }
+    });
+  }
+
+  // amoeba transition
 
   amoebaTransition() {
+    this.resetAll();
     const loader = document.querySelector('.circle-loader') as HTMLElement;
 
     const centerX = this.btnPosition.left + this.btnPosition.width / 2;
@@ -56,7 +217,7 @@ export class AmoebaLoad implements OnChanges {
       return;
     }
 
-    gsap.set('.page', { zIndex: 6 });
+    gsap.set('.page', { zIndex: 6, height: '100dvh' });
     gsap.set(loader, {
       x: centerX - 50,
       y: centerY - 50,
@@ -104,7 +265,7 @@ export class AmoebaLoad implements OnChanges {
           this.amoebaTl?.reverse();
           this.amoebaOpen = false;
           setTimeout(() => {
-            gsap.set('.page', { zIndex: -1 });
+            gsap.set('.page', { zIndex: -2, height: 0 });
           }, 1000);
         },
       });
